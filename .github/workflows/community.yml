@@ -1,0 +1,55 @@
+name: Community builds
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update
+      - run: sudo apt-get install -y python3-gi python3-gi-cairo python3-cairo gir1.2-gtk-3.0 xvfb xauth
+      - run: xvfb-run -a /usr/bin/python3 -m harness --gui --release --deb
+      - name: Check Docker CLI, OCR and desktop
+        run: xvfb-run -a sh harness/docker-smoke.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: project-hoardon-linux-and-source
+          path: |
+            dist/*-linux.*
+            dist/*-source.zip*
+            dist/*-windows-setup.zip*
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gtk3
+            mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-python-gobject
+            mingw-w64-ucrt-x86_64-python-cairo
+            mingw-w64-ucrt-x86_64-python-pillow
+      - shell: msys2 {0}
+        run: python -m harness --release --windows-runtime /ucrt64
+      - shell: pwsh
+        run: |
+          Expand-Archive dist/project-hoardon-windows-portable.zip -DestinationPath smoke
+          Copy-Item -Recurse tests smoke/project-hoardon/
+          Set-Location smoke/project-hoardon
+          $env:TRACKER_TEST_GUI = '1'
+          $env:PYGI_DLL_PATH = "$PWD\runtime\bin"
+          $env:PATH = "$PWD\runtime\bin;$env:PATH"
+          $env:GI_TYPELIB_PATH = "$PWD\runtime\lib\girepository-1.0"
+          $env:XDG_DATA_DIRS = "$PWD\runtime\share"
+          $env:GSETTINGS_SCHEMA_DIR = "$PWD\runtime\share\glib-2.0\schemas"
+          & .\runtime\bin\python.exe -m unittest -v tests.test_desktop tests.test_surveying tests.test_game tests.test_combat tests.test_resources tests.test_cli
+      - uses: actions/upload-artifact@v4
+        with:
+          name: project-hoardon-windows
+          path: dist/*-windows-portable.zip*

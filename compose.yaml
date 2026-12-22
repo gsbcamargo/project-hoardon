@@ -1,0 +1,75 @@
+name: project-hoardon
+
+x-tracker: &tracker
+  user: "${TRACKER_UID:-1000}:${TRACKER_GID:-1000}"
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp:mode=1777
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  volumes:
+    - &logs
+      type: bind
+      source: "${TRACKER_GAME_DIR:-./game}/ChatLogs"
+      target: /game/ChatLogs
+      read_only: true
+      bind:
+        create_host_path: false
+    - &reports
+      type: bind
+      source: "${TRACKER_REPORTS_DIR:-${TRACKER_GAME_DIR:-./game}/Reports}"
+      target: /game/Reports
+      read_only: true
+      bind:
+        create_host_path: false
+    - &data
+      type: bind
+      source: "${TRACKER_DATA_DIR:-./docker-data}"
+      target: /data
+      bind:
+        create_host_path: false
+
+services:
+  cli:
+    <<: *tracker
+    profiles: [cli]
+    build:
+      context: .
+      target: cli
+    environment:
+      TZ: "${TZ:-Etc/UTC}"
+
+  desktop:
+    <<: *tracker
+    build:
+      context: .
+      target: desktop
+    environment:
+      TZ: "${TZ:-Etc/UTC}"
+      DISPLAY: "${DISPLAY:-:0}"
+      GDK_BACKEND: x11
+      XAUTHORITY: /run/tracker.xauth
+      GSETTINGS_BACKEND: memory
+    volumes:
+      - *logs
+      - *reports
+      - *data
+      - type: bind
+        source: /tmp/.X11-unix
+        target: /tmp/.X11-unix
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${TRACKER_XAUTH:-./tracker.xauth}"
+        target: /run/tracker.xauth
+        read_only: true
+        bind:
+          create_host_path: false
+
+  ocr:
+    extends: desktop
+    profiles: [ocr]
+    build:
+      target: ocr

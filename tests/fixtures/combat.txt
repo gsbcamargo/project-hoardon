@@ -1,0 +1,10 @@
+26-01-05 10:00:00	******** Logged In As Clover. Server Test. Timezone Offset +00:00:00.
+26-01-05 10:00:01	[Combat] Clover: Shot on Bat #11! Dmg: 20 health. (FATALITY!)
+26-01-05 10:00:02	[JSON:AddItem] {"FromName":"Bat","FromEntityId":11,"Name":"Magic Sand","TypeId":3,"Stack":2}
+26-01-05 10:00:03	[JSON:AddItem] {"Name":"Magic Sand","TypeId":3,"Stack":99}
+26-01-05 10:00:04	[Status] You earned 15 Combat Wisdom: Killed the Bat
+26-01-05 10:00:04	[Combat] Bat #12: Suffered indirect dmg: -10 health
+26-01-05 10:00:05	[Combat] Maple: Shot on Bat #13! Dmg: 15 health. (FATALITY!)
+26-01-05 10:00:06	[JSON:AddItem] {"FromName":"Bat","FromEntityId":13,"Name":"Magic Sand","TypeId":3,"Stack":4}
+26-01-05 10:00:07	******** Logged Out
+26-01-05 10:00:08	[Combat] Clover: Shot on Bat #14! Dmg: 20 health. (FATALITY!)
