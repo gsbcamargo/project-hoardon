@@ -2,6 +2,19 @@
 
 Run commands from the directory containing `desktop.py`. The app targets Python 3.10+ on Linux and Windows.
 
+## Every code change
+
+Follow the [harness](harness/README.md) and the checks under [Finish a change](#finish-a-change) for every code change, including fixes made during review.
+
+- **Pythonic conventions.** Prefer explicit control flow, standard library types, context managers for owned resources and small functions with clear names. Keep Python 3.10 compatibility.
+- **DRY.** Give each domain rule one owner. Share the same calculation across the GUI and CLI. Keep unrelated rules independent even when they look similar.
+- **SOLID.** Keep responsibilities focused and dependencies narrow. Preserve caller expectations when swapping implementations. Extend behavior through small functions or existing protocols where variation is needed.
+- **Separation of concerns.** Keep domain logic in its package. Keep GTK, persistence, network and filesystem work at the boundaries so calculations can be tested in isolation.
+
+## Before every remote push
+
+Run the [pre-push checklist](harness/README.md#before-every-remote-push) automatically whenever a push is authorized. Complete both the `pythonic_reviewer` code review and the `$owasp-code-review` security review on the final outgoing changes. This applies to every branch and to GitHub API writes that publish commits. If either review is incomplete, hold the push and explain what remains.
+
 | Task | Command |
 | --- | --- |
 | Run the offline checks | `python3 -m harness` |
@@ -12,7 +25,7 @@ Run commands from the directory containing `desktop.py`. The app targets Python 
 
 Use `python` in the Windows UCRT64 shell. On Debian and Ubuntu use `/usr/bin/python3` for GTK.
 
-## Request a Python review
+## Python code review
 
 Open Codex in the project root and ask for the [project reviewer](.codex/agents/pythonic_reviewer.toml) by name.
 
@@ -21,6 +34,14 @@ Open Codex in the project root and ask for the [project reviewer](.codex/agents/
 For a source ZIP, name the files to review in place of a Git branch. The agent reports findings and leaves the implementation to the author.
 
 The review questions draw on Luciano Ramalho's [Fluent Python, second edition](https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/). See the [companion examples](https://github.com/fluentpython/example-code-2e) for Python protocols, mutable state and iterator behavior.
+
+## OWASP security review
+
+Open Codex in the project directory and invoke [OWASP Code Review](.agents/skills/owasp-code-review/SKILL.md).
+
+> Use $owasp-code-review to review the current project before release. Include SQLite, downloads, Docker and the files shipped to players.
+
+For a standalone review, specify a diff or files. The skill reports evidence, fixes and test suggestions for each relevant category in the [OWASP Top 10 (2025)](https://owasp.org/Top10/2025/). Both reviews are read-only.
 
 ## Find the change
 
@@ -49,7 +70,7 @@ Keep parsing and routing usable without a display. Load GTK, Cairo and OCR depen
 
 ## Finish a change
 
-1. Reproduce a bug with a small synthetic case in the matching `tests/test_*.py` module. Mock network calls and pass a temporary log folder explicitly.
-2. Run the focused test and `python3 -m harness`. For display changes exercise the relevant native platform and report any skipped checks.
+1. Cover new behavior and bug fixes with small synthetic cases in the matching `tests/test_*.py` module. Mock network calls and pass a temporary log folder explicitly.
+2. Run focused tests and `python3 -m harness` after each code change. Resolve failures and rerun the checks. For display changes exercise the relevant native platform and report any skipped checks.
 3. Update `README.md` for player workflows and `CLI.md` for commands. Add runtime files to `FILES` and developer-only files to `SOURCE_FILES` in `harness/packages.py`. List each runtime Python module in `.dockerignore` so Docker can copy it.
 4. For packaging changes, follow the [release checks](harness/README.md). Build locally. Leave publication to the maintainer unless explicitly requested.

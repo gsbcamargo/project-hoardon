@@ -1,0 +1,4 @@
+interface:
+  display_name: "OWASP Code Review"
+  short_description: "Review code and release safeguards against OWASP Top 10"
+  default_prompt: "Use $owasp-code-review to review this project against OWASP Top 10, prioritize defensive fixes, and flag anything you could not verify."

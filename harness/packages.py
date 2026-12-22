@@ -52,6 +52,8 @@ SOURCE_FILES = (
     "Dockerfile", ".dockerignore", "compose.yaml", "docker-hoardon.sh",
     "build_release.py", ".gitignore", ".github/workflows/community.yml",
     "AGENTS.MD", ".codex/config.toml", ".codex/agents/pythonic_reviewer.toml",
+    ".agents/skills/owasp-code-review/SKILL.md",
+    ".agents/skills/owasp-code-review/agents/openai.yaml",
     "harness/README.md", "harness/docker-smoke.sh", "harness/__init__.py",
     "harness/__main__.py", "harness/packages.py", "harness/release.py",
     "tests/fixtures/combat.txt",

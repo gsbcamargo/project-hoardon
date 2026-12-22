@@ -177,7 +177,7 @@ Upgrading from Project Gorgon Tracker? Hoardon reuses your `project-gorgon-track
 
 Keep `hoardon/` beside the launchers. The [source layout](CLI.md#source-layout) lists the modules for combat, resources, surveying and game logs.
 
-Run `python3 -m harness` from the source folder to test with simulated game logs in `tests/`. The source ZIP includes `AGENTS.MD` for the optional `pythonic_reviewer` Codex agent and `harness/README.md` for the release checklist.
+Run `python3 -m harness` after every code change. The source ZIP includes the engineering rules in `AGENTS.MD` and the pre-push checklist in `harness/README.md`. Complete both the Python code review and the OWASP security review before every push.
 
 [Command-line guide](CLI.md) · [Character defaults](CLI.md#character-defaults) · [Building the downloads](CLI.md#building-the-downloads)
 

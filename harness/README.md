@@ -15,7 +15,7 @@ From the source root, run `python3 -m harness` with Python 3.10 or newer. On Win
 
 ### Reproduce a bug
 
-Run one test during development, then run the entire suite before sharing a build.
+For every code change, follow the [engineering rules](../AGENTS.MD#every-code-change). Run focused tests during development and the full suite before marking the change complete.
 
 ```bash
 python3 -m unittest -v tests.test_combat
@@ -54,6 +54,17 @@ On a Linux Docker host with Compose, Xvfb and xauth, run `xvfb-run -a sh harness
 The harness stages new downloads under `dist/`. It checks archive contents and runs both entry points with `--help` in temporary folders. It also reruns the offline suite from the source ZIP. A failed check leaves existing downloads in place.
 
 The portable build copies the runtime's bin, etc, lib and share directories. Use a fresh prefix as in the manual **Community builds** workflow. The local checks verify required runtime files. The Windows job runs the bundled Python and GTK tests after extraction.
+
+### Before every remote push
+
+The person or agent making the push owns these checks. The harness runs tests. The two reviews require separate assessments.
+
+1. Identify the destination branch, its current base and the exact outgoing revision or file snapshot. Include all outgoing commits, new files, deletions and configuration. For a first push, review the entire snapshot. Check for personal files and build outputs.
+2. Run focused tests and `python3 -m harness` against that snapshot. Record failures and skips. Follow the applicable native, container and release checks above.
+3. Use [`pythonic_reviewer`](../.codex/agents/pythonic_reviewer.toml) to review correctness, Python idioms, DRY, SOLID, separation of concerns and regression coverage.
+4. Use [`$owasp-code-review`](../.agents/skills/owasp-code-review/SKILL.md) on the same scope. Document the evidence, gaps and applicability of each OWASP category.
+5. Resolve confirmed blockers. If the outgoing changes or comparison base change, repeat the checks and both reviews. Verify the reviewed revision still matches what will be sent.
+6. Summarize the revision, test results, both reviews, fixes and remaining limitations in the task report. Hold the push if the suite fails, a review is incomplete or a blocker remains. Push only when authorized.
 
 ### Before publishing
 
