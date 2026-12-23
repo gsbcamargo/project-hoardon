@@ -11,9 +11,13 @@ Follow the [harness](harness/README.md) and the checks under [Finish a change](#
 - **SOLID.** Keep responsibilities focused and dependencies narrow. Preserve caller expectations when swapping implementations. Extend behavior through small functions or existing protocols where variation is needed.
 - **Separation of concerns.** Keep domain logic in its package. Keep GTK, persistence, network and filesystem work at the boundaries so calculations can be tested in isolation.
 
+## Signed commits only
+
+Sign every new commit with the configured signing key. Use `git commit -S` and verify the result with `git verify-commit HEAD`. If signing or verification fails, stop and report the blocker. Never fall back to an unsigned commit, an unsigned GitHub API write or a sign-off trailer. Do not bypass the signature checks. Leave existing public history intact unless the maintainer explicitly authorizes a rewrite.
+
 ## Before every remote push
 
-Run the [pre-push checklist](harness/README.md#before-every-remote-push) automatically whenever a push is authorized. Complete both the `pythonic_reviewer` code review and the `$owasp-code-review` security review on the final outgoing changes. This applies to every branch and to GitHub API writes that publish commits. If either review is incomplete, hold the push and explain what remains.
+Run the [pre-push checklist](harness/README.md#before-every-remote-push) automatically whenever a push is authorized. Complete both the `pythonic_reviewer` code review and the `$owasp-code-review` security review on the final outgoing changes. This applies to every branch and to GitHub API writes that publish commits. Hold the push if either review is incomplete or any outgoing commit lacks a verified signature.
 
 | Task | Command |
 | --- | --- |

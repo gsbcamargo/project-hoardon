@@ -64,7 +64,8 @@ The person or agent making the push owns these checks. The harness runs tests. T
 3. Use [`pythonic_reviewer`](../.codex/agents/pythonic_reviewer.toml) to review correctness, Python idioms, DRY, SOLID, separation of concerns and regression coverage.
 4. Use [`$owasp-code-review`](../.agents/skills/owasp-code-review/SKILL.md) on the same scope. Document the evidence, gaps and applicability of each OWASP category.
 5. Resolve confirmed blockers. If the outgoing changes or comparison base change, repeat the checks and both reviews. Verify the reviewed revision still matches what will be sent.
-6. Summarize the revision, test results, both reviews, fixes and remaining limitations in the task report. Hold the push if the suite fails, a review is incomplete or a blocker remains. Push only when authorized.
+6. Follow the [signed commits policy](../AGENTS.MD#signed-commits-only). Enable signing in each checkout with `git config --local commit.gpgSign true`. Verify every new commit, including merges, with `git verify-commit <commit>`. For an existing branch, enumerate the full outgoing range with `git rev-list <remote-tip>..<local-tip>`. For a new branch, check all commits absent from the destination remote. Refresh the remote refs first. Hold the push if the range or any signature cannot be verified.
+7. Summarize the revision, test results, both reviews, signature checks, fixes and remaining limitations in the task report. Hold the push if the suite fails, a review is incomplete or a blocker remains. Push only when authorized. Confirm GitHub's verification status after publication.
 
 ### Before publishing
 
