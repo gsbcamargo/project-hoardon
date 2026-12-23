@@ -59,13 +59,14 @@ The portable build copies the runtime's bin, etc, lib and share directories. Use
 
 The person or agent making the push owns these checks. The harness runs tests. The two reviews require separate assessments.
 
-1. Identify the destination branch, its current base and the exact outgoing revision or file snapshot. Include all outgoing commits, new files, deletions and configuration. For a first push, review the entire snapshot. Check for personal files and build outputs.
+1. Follow the [manual review policy](../AGENTS.MD#pull-requests-and-manual-review). Identify the topic branch, intended PR base and exact outgoing revision. Review all outgoing commits, new files, deletions and configuration. For a new branch, compare against the PR base. For an empty repository, review the entire snapshot. Check for personal files and build outputs.
 2. Run focused tests and `python3 -m harness` against that snapshot. Record failures and skips. Follow the applicable native, container and release checks above.
 3. Use [`pythonic_reviewer`](../.codex/agents/pythonic_reviewer.toml) to review correctness, Python idioms, DRY, SOLID, separation of concerns and regression coverage.
 4. Use [`$owasp-code-review`](../.agents/skills/owasp-code-review/SKILL.md) on the same scope. Document the evidence, gaps and applicability of each OWASP category.
 5. Resolve confirmed blockers. If the outgoing changes or comparison base change, repeat the checks and both reviews. Verify the reviewed revision still matches what will be sent.
 6. Follow the [signed commits policy](../AGENTS.MD#signed-commits-only). Enable signing in each checkout with `git config --local commit.gpgSign true`. Verify every new commit, including merges, with `git verify-commit <commit>`. For an existing branch, enumerate the full outgoing range with `git rev-list <remote-tip>..<local-tip>`. For a new branch, check all commits absent from the destination remote. Refresh the remote refs first. Hold the push if the range or any signature cannot be verified.
 7. Summarize the revision, test results, both reviews, signature checks, fixes and remaining limitations in the task report. Hold the push if the suite fails, a review is incomplete or a blocker remains. Push only when authorized. Confirm GitHub's verification status after publication.
+8. Open or update the PR for the topic branch. Verify its author, assignee, head commit and target branch. Return the PR link and leave it open for the maintainer to review and merge manually.
 
 ### Before publishing
 
