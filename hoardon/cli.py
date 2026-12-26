@@ -8,7 +8,7 @@ import sqlite3
 import sys
 import time
 
-from hoardon import storage
+from hoardon import storage, game_credit
 from hoardon.combat.sessions import LogReader
 from hoardon.game.paths import find_chat_logs
 
@@ -108,7 +108,7 @@ def compare(db, args):
 
 
 def arguments():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, epilog=game_credit())
     parser.add_argument("--db", type=Path, default=Path("gorgon.sqlite3"))
     commands = parser.add_subparsers(dest="command", required=True)
     for command in ("watch", "import", "corpses", "captures", "review", "report", "compare"):

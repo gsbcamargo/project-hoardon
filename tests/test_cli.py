@@ -1,5 +1,6 @@
 """Replay synthetic game messages through the public commands."""
 import csv
+from datetime import date
 from pathlib import Path
 import subprocess
 import sys
@@ -10,6 +11,16 @@ HERE = Path(__file__).resolve().parent
 
 
 class CommandTests(unittest.TestCase):
+    def test_both_launchers_credit_the_game_in_help(self):
+        for script in ("tracker.py", "desktop.py"):
+            with self.subTest(script=script):
+                result = subprocess.run(
+                    [sys.executable, "-B", HERE.parent / script, "--help"],
+                    capture_output=True, text=True, check=True, timeout=20,
+                )
+                self.assertIn(f"Some portions copyright {date.today().year} Elder Game, LLC.",
+                              " ".join(result.stdout.split()))
+
     def test_import_resume_review_and_export(self):
         with TemporaryDirectory(prefix="Tracker test ") as folder:
             def cli(command, *args):

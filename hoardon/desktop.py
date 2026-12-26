@@ -6,7 +6,7 @@ from pathlib import Path
 import sqlite3
 from time import monotonic
 
-from hoardon import APP_NAME
+from hoardon import APP_NAME, game_credit
 from hoardon.capture.linux import prefer_x11
 from hoardon.combat.panel import CombatPanel
 from hoardon.combat.sessions import poll_reader, start_reader
@@ -232,7 +232,7 @@ def run_window(db, player, explicit_log, log_dir=None, since=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, epilog=game_credit())
     parser.add_argument("--db", type=Path, default=default_database())
     parser.add_argument("--player", type=str.strip, help="Skip character selection")
     parser.add_argument("--since", type=date.fromisoformat, help="First date for historical loot (YYYY-MM-DD)")

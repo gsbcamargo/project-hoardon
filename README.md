@@ -186,4 +186,14 @@ Run `python3 -m harness` after every code change. The source ZIP includes the en
 
 [Command-line guide](CLI.md) · [Character defaults](CLI.md#character-defaults) · [Building the downloads](CLI.md#building-the-downloads)
 
-Unofficial community tool. [Project Gorgon third-party data guide](https://cdn.projectgorgon.com/v492/data/index.html). Some portions copyright 2026 Elder Game, LLC.
+## License and game credits
+
+You can use, change and share Hoardon's original code and documentation under the [MIT License](LICENSE). Keep the copyright and permission notice with copies or substantial portions of the software. Hoardon comes as is, without warranty.
+
+Project Hoardon is an unofficial community tool. Some portions copyright 2026 Elder Game, LLC.
+
+Elder Game and its licensors retain their rights to Project: Gorgon. The [third-party data guide](https://client.projectgorgon.com/) allows local caching, and Hoardon saves only the catalog version, item IDs and prices. See [NOTICE](NOTICE) for the scope of the license and third-party credits.
+
+Hoardon reads logs and reports, draws its own window and leaves movement and collection to you. The [October survey update](https://wiki.projectgorgon.com/wiki/Game_updates/2026-10-21) describes add-ons that use logs and a separate window.
+
+**Map bag** checks the mouse position and buttons to match clicks to slots. Map alignment and arrow tracking read screen pixels, while optional loot recognition saves cropped images and text locally. Check [Elder Game’s terms](https://projectgorgon.com/terms.html) before using these features. For a log-only survey run, skip **Map bag** and the overlay, open surveys in order and follow the route list.

@@ -47,7 +47,7 @@ xvfb-run -a /usr/bin/python3 -m harness --gui --release --deb
 
 ### Container checks
 
-Run `docker compose --profile '*' config -q` to validate all services without a running daemon. The offline suite checks that the Docker build context includes only the runtime modules.
+Run `docker compose --profile '*' config -q` to validate all services without a running daemon. The offline suite checks that the Docker build context includes only the runtime modules, `LICENSE` and `NOTICE`.
 
 On a Linux Docker host with Compose, Xvfb and xauth, run `xvfb-run -a sh harness/docker-smoke.sh`. It builds all three targets, imports the combat fixture, reopens the database in another container, checks read-only inputs, imports the OCR module and opens GTK under Xvfb. It uses a temporary project and removes its test data and images on exit.
 
@@ -78,6 +78,7 @@ The person or agent making the push owns these checks. The harness runs tests. T
 
 ### Before publishing
 
+- Check the current [game data guide](https://client.projectgorgon.com/) and [terms](https://projectgorgon.com/terms.html). Refresh the year in `NOTICE` and `README.md` for the release. Check the licenses, notices and source obligations of the actual bundled runtime before sharing a portable build.
 - Run **Community builds** on the intended revision. Check both jobs and review skipped tests.
 - Try the packaged launchers with paths containing spaces. Check character selection, XP updates and a restart with the last skill pair.
 - On Windows and composited Linux X11, align the map and collect the second of two nearby surveys first. Confirm the bag, route and arrow still agree. Check the route list on Wayland.

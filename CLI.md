@@ -1,6 +1,6 @@
 # Project Hoardon command line
 
-[Desktop setup and survey controls](README.md)
+[Desktop setup and survey controls](README.md) · [MIT License](LICENSE) · [Game and third-party credits](NOTICE)
 
 Run commands from the extracted tracker folder with Python 3.10 or newer. On Windows, replace `python3` with `python` or use `runtime\bin\python.exe` in the portable build.
 
