@@ -4,12 +4,49 @@ from collections import deque
 INVENTORY_COLUMNS = 10
 
 
+class SurveyOrder:
+    """Keep the last complete bag pass separate from first-seen survey IDs."""
+
+    def __init__(self):
+        self.order = {}
+        self.rescan = {}
+        self.possible_first = None
+        self.previous = None
+
+    def reveal(self, stop, *, after_pause=False):
+        if stop == self.previous and not after_pause:
+            return
+        self.previous = stop
+        # A pause before an unseen clue can mark a missed first slot. Only
+        # accept it if the old first clue follows and the whole bag is read.
+        if self.order and stop == next(iter(self.order)):
+            self.rescan = {}
+            if self.possible_first is not None and not after_pause:
+                self.rescan[self.possible_first] = None
+            self.rescan[stop] = None
+        self.possible_first = stop if after_pause and stop not in self.order else None
+        self.order[stop] = None
+        if self.rescan:
+            self.rescan[stop] = None
+            # Spot checks must not shift slots. Wait until the pass includes
+            # every known survey, including any missed on the first pass.
+            if len(self.rescan) == len(self.order):
+                self.order = self.rescan
+                self.rescan = {}
+
+    def slots(self, remaining):
+        active = set(remaining)
+        ordered = (stop for stop in self.order if stop in active)
+        slots = {stop: slot for slot, stop in enumerate(ordered, 1)}
+        return slots if len(slots) == len(active) else None
+
+
 def route_entries(route, slots=None):
-    remaining_slots = {number: slot for slot, number in
-                       enumerate(sorted(stop.number for stop in route), 1)}
+    if slots is None:
+        slots = {stop: slot for slot, stop in enumerate(sorted(route, key=lambda s: s.number), 1)}
     entries = []
     for stop in route:
-        slot = slots[stop] if slots else remaining_slots[stop.number]
+        slot = slots[stop]
         row, column = divmod(slot - 1, INVENTORY_COLUMNS)
         entries.append((stop, row + 1, column + 1))
     return entries

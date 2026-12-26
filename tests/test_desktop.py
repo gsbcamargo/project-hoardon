@@ -7,11 +7,53 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 from hoardon import desktop
+from hoardon.capture import linux
 from hoardon.combat.panel import CombatPanel
 from hoardon.resources.catalog import ItemCatalog
 from hoardon.resources.panel import ResourcePanel
 from hoardon.storage import load_selected_skills, open_db
 from tests.support import PlayerFiles
+
+
+class LinuxDisplayTests(unittest.TestCase):
+    def test_backend_preference_only_on_mixed_linux_desktops(self):
+        for platform, env, backend in [
+            ("linux", {"DISPLAY": ":1", "WAYLAND_DISPLAY": "wayland-1"}, "x11,wayland"),
+            ("linux", {"DISPLAY": ":0", "XDG_SESSION_TYPE": "wayland"}, "x11,wayland"),
+            ("linux", {"DISPLAY": ":0", "WAYLAND_DISPLAY": "wayland-0", "GDK_BACKEND": "wayland"}, "wayland"),
+            ("linux", {"WAYLAND_DISPLAY": "wayland-0"}, None),
+            ("linux", {"DISPLAY": ":0"}, None),
+            ("win32", {"DISPLAY": ":0", "WAYLAND_DISPLAY": "wayland-0"}, None),
+        ]:
+            with self.subTest(env=env), patch.dict(os.environ, env, clear=True), patch.object(sys, "platform", platform):
+                linux.prefer_x11()
+                self.assertEqual(os.environ.get("GDK_BACKEND"), backend)
+
+    @patch("hoardon.capture.linux.subprocess.run")
+    def test_window_lookup_requires_one_visible_game(self, search):
+        search.return_value = SimpleNamespace(returncode=0, stdout=b"123\n")
+        self.assertEqual(linux.game_window_id(), 123)
+        for output in (b"", b"123\n234\n", b"unknown"):
+            search.return_value.stdout = output
+            with self.assertRaisesRegex(RuntimeError, "Show one"):
+                linux.game_window_id()
+        search.side_effect = FileNotFoundError
+        with self.assertRaisesRegex(RuntimeError, "Install xdotool"):
+            linux.game_window_id()
+
+    def test_game_capture_stays_inside_client_after_move(self):
+        window = MagicMock()
+        window.is_destroyed.return_value = False
+        window.is_viewable.return_value = True
+        window.get_origin.return_value = (1, -500, 100)
+        window.get_width.return_value = 800
+        window.get_height.return_value = 600
+        self.assertEqual(linux.game_region(window, -400, 150, 700, 550), (100, 50, 700, 550))
+        self.assertIsNone(linux.game_region(window, -400, 150, 701, 550))
+        window.get_origin.return_value = (1, 50, 100)
+        self.assertIsNone(linux.game_region(window, -400, 150, 700, 550))
+        window.is_destroyed.return_value = True
+        self.assertIsNone(linux.game_region(window, 100, 150, 700, 550))
 
 
 class DesktopTests(PlayerFiles):
@@ -76,6 +118,7 @@ class DesktopTests(PlayerFiles):
             click("Show map overlay")
             click("Find player arrow")
             reacquire.assert_called_once_with()
+            self.assertIsNone(create.call_args.kwargs["bag_target"]())
             entries = create.call_args.args[7]
             self.assertEqual(len(entries()), 2)
             with self.log.open("ab") as out:
@@ -85,6 +128,7 @@ class DesktopTests(PlayerFiles):
 
     @unittest.skipUnless(os.environ.get("TRACKER_TEST_GUI"), "requires a graphical session")
     def test_launch(self):
+        linux.prefer_x11()
         import gi
         gi.require_version("Gtk", "3.0")
         from gi.repository import GLib, Gtk

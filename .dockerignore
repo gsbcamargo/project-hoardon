@@ -3,6 +3,7 @@
 !tracker.py
 !hoardon/__init__.py
 !hoardon/capture/__init__.py
+!hoardon/capture/linux.py
 !hoardon/capture/ocr.py
 !hoardon/capture/windows.py
 !hoardon/cli.py

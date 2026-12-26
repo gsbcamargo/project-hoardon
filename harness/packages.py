@@ -14,9 +14,10 @@ LINUX_LAUNCHER = "start-hoardon.sh"
 RUNTIME_FILES = ("bin/python.exe", "lib/girepository-1.0/Gtk-3.0.typelib",
                  "share/glib-2.0/schemas/gschemas.compiled")
 FILES = (
-    "desktop.py", "tracker.py", "requirements.txt", "README.md", "CLI.md",
+    "desktop.py", "tracker.py", "requirements.txt", "README.md", "CLI.md", "changelog.md",
     "hoardon/__init__.py",
     "hoardon/capture/__init__.py",
+    "hoardon/capture/linux.py",
     "hoardon/capture/ocr.py",
     "hoardon/capture/windows.py",
     "hoardon/cli.py",
@@ -135,6 +136,7 @@ Priority: optional
 Architecture: all
 Maintainer: Local build <tracker@localhost>
 Depends: python3 (>= 3.10), python3-gi, python3-gi-cairo, python3-cairo, gir1.2-gtk-3.0
+Recommends: xdotool
 Description: {APP_NAME} combat, loot and survey tracker for Project Gorgon
 """, encoding="utf-8")
     launcher = package / "usr/bin" / NAME

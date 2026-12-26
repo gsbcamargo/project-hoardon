@@ -38,18 +38,24 @@ class SurveyRun:
         self.route = route_with_deferred(self.origin, remaining, self.deferred, nearest_first=nearest_first)
 
     def slots(self):
+        """Only measured bag slots are safe for click matching and highlighting."""
         if self.bag and self.mother_stops is None and all(s in self.bag.opened for s in self.route):
             return self.bag.remaining(self.completed)
         return None
 
+    def inventory_slots(self):
+        if self.mother_stops is not None or not self.batch:
+            return None
+        return self.slots() or self.batch.inventory.slots(self.route)
+
     def entries(self):
-        return route_entries(self.route, self.slots())
+        return route_entries(self.route, self.inventory_slots())
 
     def map_bag(self, grid, capturing):
         if not capturing:
             if grid.total != len(self.route):
                 raise ValueError(f"Mapped {grid.total} slots for {len(self.route)} remaining surveys. Check the last slot.")
-            slots = self.slots()
+            slots = self.inventory_slots()
             ordered = sorted(self.route, key=lambda stop: slots[stop] if slots else stop.number)
             grid.opened = {stop: slot for slot, stop in enumerate(ordered, 1)}
         self.bag = grid
