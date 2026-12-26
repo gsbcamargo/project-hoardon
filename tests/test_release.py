@@ -43,11 +43,20 @@ class PackageTests(unittest.TestCase):
                 if path.suffix == ".py":
                     compile(path.read_bytes(), name, "exec")
 
-    def test_docker_context_only_allows_runtime_modules(self):
+    def test_every_distribution_carries_the_license_and_game_notice(self):
+        for name in ("LICENSE", "NOTICE"):
+            self.assertIn(name, packages.FILES)
+            self.assertIn(name, packages.SOURCE_FILES)
+        license_text = (packages.ROOT / "LICENSE").read_text(encoding="utf-8")
+        self.assertIn('THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY', license_text)
+        notice = (packages.ROOT / "NOTICE").read_text(encoding="utf-8")
+        self.assertIn("Elder Game, LLC", notice)
+
+    def test_docker_context_only_allows_runtime_modules_and_notices(self):
         rules = (packages.ROOT / ".dockerignore").read_text(encoding="utf-8").splitlines()
         self.assertEqual(rules[0], "**")
         self.assertCountEqual(rules[1:], ["!" + name for name in packages.FILES
-                                          if name.endswith(".py")])
+                                          if name.endswith(".py") or name in packages.NOTICES])
 
     def test_windows_setup_rejects_extra_database(self):
         with TemporaryDirectory() as temp:

@@ -13,8 +13,9 @@ WINDOWS_LAUNCHER = "Start Project Hoardon.cmd"
 LINUX_LAUNCHER = "start-hoardon.sh"
 RUNTIME_FILES = ("bin/python.exe", "lib/girepository-1.0/Gtk-3.0.typelib",
                  "share/glib-2.0/schemas/gschemas.compiled")
+NOTICES = ("LICENSE", "NOTICE")
 FILES = (
-    "desktop.py", "tracker.py", "requirements.txt", "README.md", "CLI.md", "changelog.md",
+    *NOTICES, "desktop.py", "tracker.py", "requirements.txt", "README.md", "CLI.md", "changelog.md",
     "hoardon/__init__.py",
     "hoardon/capture/__init__.py",
     "hoardon/capture/linux.py",

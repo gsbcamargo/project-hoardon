@@ -18,12 +18,12 @@ RUN apt-get update \
     && mkdir -p "/home/tracker/.config/unity3d/Elder Game" /game/ChatLogs /game/Reports \
     && ln -s /game "/home/tracker/.config/unity3d/Elder Game/Project Gorgon"
 
+COPY LICENSE NOTICE /opt/tracker/
 WORKDIR /data
 USER tracker
 ENTRYPOINT ["/usr/bin/python3", "/opt/tracker/tracker.py"]
 CMD ["--help"]
 
-# .dockerignore allows only the runtime Python modules into the build context.
 FROM base AS cli
 COPY desktop.py tracker.py /opt/tracker/
 COPY hoardon/ /opt/tracker/hoardon/

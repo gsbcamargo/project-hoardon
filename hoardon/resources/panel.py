@@ -1,7 +1,8 @@
 """Resource counters, recent harvest and item value updates."""
-from datetime import date
 from http.client import HTTPException
 from threading import Thread
+
+from hoardon import game_credit
 
 from .catalog import load_catalog, update_catalog
 from .harvest import recent_harvest
@@ -28,7 +29,7 @@ class ResourcePanel:
         self.footer.pack_start(self.update, False, False, 0)
         self.data_status = Gtk.Label(xalign=0)
         self.footer.pack_start(self.data_status, False, False, 0)
-        credits = Gtk.Label(label=f"Some portions copyright {date.today().year} Elder Game, LLC.")
+        credits = Gtk.Label(label=game_credit())
         self.footer.pack_end(credits, False, False, 0)
 
         self.show_catalog(self.loot_history.catalog)

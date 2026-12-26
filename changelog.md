@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### License and credits
+
+The downloads and Docker images now include the MIT License for Hoardon and a separate notice for game content and third-party software. Both launchers show the same Elder Game credit as the desktop footer when you run them with `--help`.
+
 ### Survey recovery
 
 On a run that used to reload with just 18 stops after two pauses, **Load latest batch** now restores all 50 without counting repeated clues twice.

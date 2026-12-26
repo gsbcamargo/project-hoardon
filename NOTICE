@@ -1,0 +1,16 @@
+Project Hoardon is an unofficial community tool. The MIT License in LICENSE
+covers the contributors' original code and documentation.
+
+Some portions copyright 2026 Elder Game, LLC.
+
+Elder Game, LLC and its licensors retain their rights in Project: Gorgon,
+including its game data, text, names, artwork and interface. Hoardon's
+license grants no rights to this material or permission to modify the game.
+Elder Game may restrict future use of its data.
+
+Third-party data guide: https://client.projectgorgon.com/
+Terms of Service: https://projectgorgon.com/terms.html
+
+Third-party software keeps its own licenses. The portable Windows build
+includes MSYS2 packages under runtime/. Keep their notices with the files
+you redistribute and check each package's source distribution requirements.
