@@ -2,6 +2,10 @@
 
 Run commands from the directory containing `desktop.py`. The app targets Python 3.10+ on Linux and Windows.
 
+## Every piece of prose
+
+Apply [`$natural-prose`](.agents/skills/natural-prose/SKILL.md) to every piece of human-facing text you write, edit, translate or review, including replies and progress updates. Follow the [harness writing rules](harness/README.md#writing-for-people) even when no files change.
+
 ## Every code change
 
 Follow the [harness](harness/README.md) and the checks under [Finish a change](#finish-a-change) for every code change, including fixes made during review.
