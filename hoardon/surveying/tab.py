@@ -382,6 +382,11 @@ def survey_tab(Gtk, logs_for_window, player):
         mother_button.set_sensitive(False)
         render_route()
 
+    def capture_state():
+        # A fresh pass can change the rows without changing the survey count.
+        mapped = len(run.bag.opened) if run.bag else 0
+        return tuple(run.batch.inventory.order), mapped, estimated_size
+
     def tick(logs=None):
         nonlocal capturing, estimated_size
         if logs is not None:
@@ -409,11 +414,11 @@ def survey_tab(Gtk, logs_for_window, player):
                     if overlay is not None:
                         overlay.destroy()
                 return
-            before = len(run.batch.surveys), len(run.bag.opened) if run.bag else 0, estimated_size
+            before = capture_state()
             same_area = run.batch.read(on_reveal=run.bag.reveal if run.bag else None)
             if same_area:
                 estimated_size = additions.remaining
-            if same_area and before == (len(run.batch.surveys), len(run.bag.opened) if run.bag else 0, estimated_size):
+            if same_area and before == capture_state():
                 return
             if not same_area:
                 run.batch.watching = False
@@ -451,7 +456,9 @@ def survey_tab(Gtk, logs_for_window, player):
         stop_bag_tracking()
         if run.bag:
             expected.set_value(0)
-        estimated_size = additions.remaining + len(candidate.recovered) if additions.summary() else 0
+        estimated_size = additions.remaining + len(candidate.recovered) if additions.has_additions else 0
+        if candidate.previous_visit:
+            estimated_size = len(candidate.surveys)
         visit_label.set_visible(False)
         run = SurveyRun(candidate)
         capturing = capture_new
@@ -462,7 +469,10 @@ def survey_tab(Gtk, logs_for_window, player):
         if overlay is not None:
             overlay.destroy()
         render_route()
-        if run.completed:
+        if candidate.previous_visit:
+            status.set_text(f"{candidate.zone} · {len(route)} left from the previous visit. "
+                            "Stand still and reopen two remaining surveys to update your position.")
+        elif run.completed:
             status.set_text(f"Recovered {len(route)} remaining · {len(run.completed)} pickups inferred from log")
         capture_button.set_label("Finish capture" if capturing else "Start capture")
         latest_button.set_sensitive(not capturing)

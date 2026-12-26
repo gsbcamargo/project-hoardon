@@ -7,6 +7,7 @@ import sqlite3
 from time import monotonic
 
 from hoardon import APP_NAME
+from hoardon.capture.linux import prefer_x11
 from hoardon.combat.panel import CombatPanel
 from hoardon.combat.sessions import poll_reader, start_reader
 from hoardon.game.chat import last_login
@@ -239,6 +240,7 @@ def main():
     source.add_argument("--log", type=Path)
     source.add_argument("--log-dir", type=Path, help="ChatLogs folder, including daily log rollover")
     args = parser.parse_args()
+    prefer_x11()
     try:
         if not args.player:
             import gi

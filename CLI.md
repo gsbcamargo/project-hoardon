@@ -4,6 +4,13 @@
 
 Run commands from the extracted tracker folder with Python 3.10 or newer. On Windows, replace `python3` with `python` or use `runtime\bin\python.exe` in the portable build.
 
+## Linux display options
+
+Both `./start-hoardon.sh` and `/usr/bin/python3 desktop.py` use the same display selection. On a Wayland desktop with `DISPLAY` set, GTK tries X11 and falls back to Wayland. Hoardon respects an existing `GDK_BACKEND` value.
+
+- `GDK_BACKEND=x11 ./start-hoardon.sh` requires X11 or XWayland. For XWayland capture, install `xdotool` and keep one visible game window titled `Project Gorgon`.
+- `GDK_BACKEND=wayland ./start-hoardon.sh` uses native Wayland for logs and the route list. The overlay and bag mapping need X11.
+
 ## Docker
 
 Use Docker Compose v2 or newer from a source checkout. The Linux launcher runs the container as your user, sets the local time zone and builds the selected image. The first build needs internet access.
@@ -220,7 +227,7 @@ Keep the `hoardon/` folder beside `desktop.py` and `tracker.py` when copying the
 | `hoardon/combat/` | Kills, session tracking, skill selection and XP rates |
 | `hoardon/resources/` | Loot, gathering, item prices, comparisons and counters |
 | `hoardon/surveying/` | Clues, routes, pickups, inventory, motherlodes and map overlays |
-| `hoardon/capture/` | Optional OCR and Windows screen capture |
+| `hoardon/capture/` | Optional OCR, Windows capture and XWayland game-window lookup |
 | `hoardon/storage.py` | SQLite events, log positions, reviews and reports |
 | `tests/` | Domain tests and synthetic logs in the source ZIP |
 | `harness/` | Test runner, packaging and release verification in the source ZIP |

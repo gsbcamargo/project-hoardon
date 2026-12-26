@@ -2,7 +2,7 @@
 
 Track combat XP, kills and drops, or plan a survey run from your chat logs. The tracker runs alongside Project Gorgon on Windows and Linux.
 
-[Install](#install) · [Docker](#docker) · [First run](#first-run) · [Surveying](#surveying) · [Combat and loot](#combat-and-loot) · [Troubleshooting](#troubleshooting) · [Command line](CLI.md)
+[Install](#install) · [Docker](#docker) · [First run](#first-run) · [Surveying](#surveying) · [Combat and loot](#combat-and-loot) · [Troubleshooting](#troubleshooting) · [Command line](CLI.md) · [Changelog](changelog.md)
 
 ## Install
 
@@ -39,7 +39,11 @@ Use Python 3.10 or newer. Install the packages for your distribution.
 
 Run `./start-hoardon.sh` in the extracted folder. If your ZIP tool dropped the executable flag, use `sh start-hoardon.sh`.
 
-On Linux, use a composited X11 session for the map overlay, bag mapping and screen capture. Wayland supports log tracking and the route list.
+### Linux survey overlay
+
+On a Wayland desktop with XWayland available, launch Hoardon normally. GTK tries X11 first. Keep one Project Gorgon window visible on XWayland and install `xdotool` for map capture (`sudo apt install xdotool` on Ubuntu). Hoardon uses it only to locate the window. If you already have Hoardon open in native Wayland mode, restart the tracker once.
+
+Native Wayland supports log tracking and the route list. For the overlay and bag mapping, use XWayland or a composited X11 session. If your compositor blocks capture or positioning, use an Xorg session. See [Linux display options](CLI.md#linux-display-options).
 
 ### Docker
 
@@ -80,7 +84,9 @@ For a combat session, click **Start tracking** before the first pull. For survey
 4. Open each survey in game without moving. If you skipped **Map bag**, open them in inventory order.
 5. Check the count. With a mapped bag, hover over it to see any unopened slots. Click **Finish capture** before you move.
 
-The tracker keeps the clues even after the game removes older pins. Reopening the same survey from the starting spot won't add a duplicate.
+The tracker keeps the clues even after the game removes older pins. Reopening the same survey from the starting spot won't add a duplicate. If you skipped a slot without mapping the bag, stay in place and open the whole block again in order before finishing capture. If you missed the very first slot, wait ten seconds before starting that second pass at slot 1. Without a pause the log looks the same as a partial recheck. The complete pass corrects the row and column for each survey.
+
+If you restart Hoardon, click **Load latest batch** in the survey area. If you left the area, return during the same login and load the batch before opening, adding or collecting surveys. Stand still and reopen two different surveys to update your position. Check the remaining count, then use **Map bag** again if you want slot highlighting. Recovery uses the current log and can join groups of clues separated by a pause. After a long break, the log may lack enough information to tell two runs apart.
 
 ### Follow the route
 
@@ -90,14 +96,13 @@ The tracker keeps the clues even after the game removes older pins. Reopening th
 | **Row 2, col 3** | Third slot in the second row of the remaining survey block |
 | **opened #27** | The 27th clue you revealed, even if the survey has moved |
 
-Collecting stop 2 first leaves stop 1 in your bag. After each pickup, the tracker updates the slots and routes to the nearest available stop.
+Collecting stop 2 first leaves stop 1 in your bag. Hoardon reads the game’s `collected!` message, so automatic tracking works at the Surveying XP cap. After each pickup, the tracker updates the slots and routes to the nearest available stop.
 
 | During the run | What to do |
 | --- | --- |
 | A cliff or river blocks the route | Select the affected stops and click **Defer stop** to leave them for later. The tracker measures straight-line distance. |
 | A pickup is missing from the log | Select the collected survey in the tracker and click **Mark stop reached** once. Normal pickups advance automatically. |
 | The wrong survey disappeared | Stand still and reopen two different remaining surveys. Their relative positions can help correct a mistaken match. |
-| You closed the tracker | In the same area, click **Load latest batch**. Check the remaining count and use **Map bag** again if needed. |
 | The count starts with `~` | The tracker estimated the batch from surveys added and collected during this visit. Enter the original batch size for an exact starting count. |
 
 The game logs the mineral name without its bag slot. When several pins share a name, the tracker uses bag clicks, nearby clues, travel time and player position. A recovered route can contain guesses.

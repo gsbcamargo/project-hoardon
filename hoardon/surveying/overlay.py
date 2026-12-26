@@ -5,6 +5,8 @@ from collections import deque
 from datetime import datetime
 from math import dist
 
+from hoardon.capture.linux import game_region, game_window, wayland_session
+
 WINDOWS = sys.platform == "win32"
 
 
@@ -173,7 +175,7 @@ def overlay_window(Gtk, parent, title, on_hide):
         except ImportError as error:
             raise RuntimeError("Windows screen capture needs Pillow. Run Setup Windows.cmd.") from error
     elif "Wayland" in type(parent.get_display()).__name__:
-        raise RuntimeError("Use an X11 session for overlay positioning and map capture.")
+        raise RuntimeError("Map overlays need X11. Restart Hoardon with XWayland available or sign in to Xorg.")
     screen = parent.get_screen()
     visual = screen.get_rgba_visual()
     if visual is None or (not WINDOWS and not screen.is_composited()):
@@ -246,6 +248,10 @@ def create_overlay(Gtk, parent, anchor, second_anchor, recent_surveys, surveys, 
     from gi.repository import Gdk, GdkPixbuf, GLib
     from .alignment import fit_visible_group, mining_pin_centers, pin_centers
 
+    # XWayland's root pixmap may be entirely black even with a visible game.
+    game = None
+    if wayland_session() and "X11" in type(parent.get_display()).__name__:
+        game = game_window(parent.get_display())
     window = overlay_window(Gtk, parent, "Survey route overlay", on_hide)
     screen = parent.get_screen()
 
@@ -279,9 +285,11 @@ def create_overlay(Gtk, parent, anchor, second_anchor, recent_surveys, surveys, 
                 status.set_text(str(error))
                 return None
         wx, wy = window.get_position()
-        return Gdk.pixbuf_get_from_window(
-            screen.get_root_window(), wx + left, wy + top, width, height
-        )
+        region = wx + left, wy + top, width, height
+        if game is not None:
+            region = game_region(game, *region)
+            return Gdk.pixbuf_get_from_window(game, *region) if region else None
+        return Gdk.pixbuf_get_from_window(screen.get_root_window(), *region)
 
     def fit_visible_pins():
         nonlocal single_pin
