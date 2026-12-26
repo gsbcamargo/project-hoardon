@@ -1,0 +1,6 @@
+interface:
+  display_name: "Natural Prose"
+  short_description: "Edit project writing for a natural voice and rhythm"
+  default_prompt: "Use $natural-prose to revise this text for its readers while keeping the facts and the author’s voice."
+policy:
+  allow_implicit_invocation: true

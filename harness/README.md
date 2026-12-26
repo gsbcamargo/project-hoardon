@@ -1,4 +1,12 @@
-# Testing and release checks
+# Project Hoardon harness
+
+## Writing for people
+
+Use [`$natural-prose`](../.agents/skills/natural-prose/SKILL.md) for every draft and revision, from a one-line reply or button label to a changelog, pull request or slide deck.
+
+Read the [writing guide](skills/natural-prose.md) before drafting and check each revision in context before you save or send it. In a code change, review only the prose, including any text the app displays.
+
+## Automated checks
 
 From the source root, run `python3 -m harness` with Python 3.10 or newer. On Windows use `python`. The default suite uses the standard library, temporary files and synthetic game messages.
 

@@ -20,6 +20,15 @@ class PackageTests(unittest.TestCase):
                     [name for name in manifest if name.startswith(directory + "/") and name.endswith(".py")],
                 )
 
+    def test_project_skills_ship_only_in_source(self):
+        paths = (".agents/skills/*/SKILL.md", ".agents/skills/*/agents/openai.yaml", "harness/skills/*.md")
+        for pattern in paths:
+            for path in packages.ROOT.glob(pattern):
+                name = path.relative_to(packages.ROOT).as_posix()
+                with self.subTest(name=name):
+                    self.assertIn(name, packages.SOURCE_FILES)
+                    self.assertNotIn(name, packages.FILES)
+
     def test_manifest_is_portable_and_excludes_local_data(self):
         files = packages.SOURCE_FILES
         self.assertEqual(len(files), len(set(name.casefold() for name in files)))
